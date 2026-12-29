@@ -23,7 +23,9 @@ ResourceManager::ResourceManager()
 	, mTextureLoader(make_unique<TextureLoader>())
 	, mShaderLoader(make_unique<ShaderLoader>())
 	, mSoundLoader(make_unique<SoundLoader>())
-	, mMaterialLoader(make_unique<MaterialLoader>()) {}
+	, mMaterialLoader(make_unique<MaterialLoader>()) {
+	debuglog << "[ResourceManager::ResourceManager]" << endl;	
+}
 
 ResourceManager::~ResourceManager()
 {
@@ -35,10 +37,7 @@ ResourceManager::~ResourceManager()
 	mTextureLoader.reset();
 	mShaderLoader.reset();
 	mMaterialLoader.reset();
-	for (const auto &sound : mSounds) {
-		AlDeleteSources(1, &sound.second.Source);
-		AlDeleteBuffers(1, &sound.second.Buffer);
-	}
+
 	mSoundLoader.reset();
 }
 
@@ -143,6 +142,20 @@ void ResourceManager::loadSounds(vector<string> fileNames) {
 Engine::Sound ResourceManager::getSound(const std::string &name) const {
 	return mSounds.at(name);
 };
+
+void ResourceManager::cleanupSounds() {
+	for (auto &sound : mSounds) {
+		debuglog << "[ResourceManager::cleanupSounds] Cleaning up sound '" << sound.first << "'" << endl;
+		for (const auto &sound : mSounds) {
+			AlSourceStop(sound.second.Source);
+			AlSourcei(sound.second.Source, AL_BUFFER, 0); 
+			AlDeleteSources(1, &sound.second.Source);
+			AlDeleteBuffers(1, &sound.second.Buffer);
+		}
+	}
+	mSounds.clear();
+}
+		
 
 void ResourceManager::loadMaterial(const string &fileName)
 {

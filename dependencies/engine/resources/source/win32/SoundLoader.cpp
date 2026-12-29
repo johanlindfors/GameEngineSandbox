@@ -249,6 +249,7 @@ Engine::Sound SoundLoader::loadSound(const string& fileName)
 	sound.Channels = channels;
 	sound.SampleRate = sampleRate;
 	sound.BitsPerSample = bitsPerSample;
+	sound.Buffer = buffer;
 
 	return sound;
 }

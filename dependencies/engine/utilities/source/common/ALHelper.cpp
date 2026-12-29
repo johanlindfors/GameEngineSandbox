@@ -90,6 +90,11 @@ namespace Engine
         alSourcePlay(source);
     }
 
+    void AlSourceStop(ALuint source) {
+        debuglog << "[ALHelper::AlSourceStop]" << endl;
+        alSourceStop(source);
+    }
+
     void AlDeleteSources(ALsizei n, const ALuint *sources) {
         debuglog << "[ALHelper::AlDeleteSources]" << endl;
         alDeleteSources(n, sources);

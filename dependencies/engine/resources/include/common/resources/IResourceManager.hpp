@@ -27,7 +27,8 @@ namespace Engine
 
 		virtual void loadSounds(std::vector<std::string> fileNames) = 0;
 		virtual Engine::Sound getSound(const std::string &name) const = 0;
-
+		virtual void cleanupSounds() = 0;
+		
 		virtual void loadMaterial(const std::string &fileName) = 0;
 		virtual Engine::Material getMaterial(const std::string &name) const = 0;
 	};
