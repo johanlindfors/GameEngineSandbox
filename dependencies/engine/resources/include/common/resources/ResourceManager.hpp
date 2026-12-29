@@ -55,7 +55,8 @@ namespace Engine
 
 		virtual void loadSounds(std::vector<std::string> fileNames) override;
 		virtual Engine::Sound getSound(const std::string &name) const override;
-
+		virtual void cleanupSounds() override;
+		
 		virtual void loadMaterial(const std::string &fileName) override;
 		virtual Engine::Material getMaterial(const std::string &name) const override;
 

@@ -31,4 +31,5 @@ namespace Engine
     bool AlcCloseDevice(ALCdevice* device);
 
     void AlSourcePlay(ALuint source);
+    void AlSourceStop(ALuint source);
 }

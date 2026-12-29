@@ -35,7 +35,7 @@ void GameLoop::initialize(shared_ptr<Config> config)
 		debuglog << "[GameLoop::initialize] FileSystem registered" << std::endl;
 	}
 
-	if (!IOCContainer::instance().contains<ResourceManager>())
+	if (!IOCContainer::instance().contains<IResourceManager>())
 	{
 		mResourceManager = make_shared<ResourceManager>();
 		IOCContainer::instance().register_type<ResourceManager>(mResourceManager);
@@ -88,11 +88,16 @@ GameLoop::~GameLoop() {
 	debuglog << "[GameLoop::~GameLoop]" << std::endl;
 	mTimer.reset();
 
-	mAudioManager.reset();
 	mSceneManager.reset();
 	mInputManager.reset();
-	if (mResourceManager.get())
+	if (mResourceManager.get()){
+		mResourceManager->cleanupSounds();
+		IOCContainer::instance().remove<ResourceManager>();
+		IOCContainer::instance().remove<IResourceManager>();
+		
 		mResourceManager.reset();
+	}
+	mAudioManager.reset();
 	if (mFileSystem.get())
 		mFileSystem.reset();
 }
